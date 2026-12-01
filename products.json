@@ -1,5 +1,12 @@
-{
-  "store": "OSONBUY",
-  "currency": "TJS",
-  "products": []
-}
+[
+  {
+    "id": "product-33480",
+    "name": "соат",
+    "category": "соатҳо",
+    "price": 58,
+    "oldPrice": null,
+    "description": "аисисисоа соаоа с а аоалла\nалалал\nсллалалаа ашашата алаҳаларив вгврвив",
+    "available": true,
+    "image": "assets/products/product-33480.webp"
+  }
+]
