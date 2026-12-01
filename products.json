@@ -1,0 +1,26 @@
+{
+  "store": "OSONBUY",
+  "currency": "TJS",
+  "products": [
+    {
+      "id": "sample-001",
+      "name": "Гӯшмонаки бесим",
+      "category": "Электроника",
+      "price": 85,
+      "oldPrice": 110,
+      "image": "assets/products/sample-headphones.jpg",
+      "description": "Гӯшмонаки бесим барои истифодаи ҳаррӯза",
+      "available": true
+    },
+    {
+      "id": "sample-002",
+      "name": "Соати дастӣ",
+      "category": "Аксессуарҳо",
+      "price": 120,
+      "oldPrice": 150,
+      "image": "assets/products/sample-watch.jpg",
+      "description": "Соати замонавӣ бо тарҳи зебо",
+      "available": true
+    }
+  ]
+}

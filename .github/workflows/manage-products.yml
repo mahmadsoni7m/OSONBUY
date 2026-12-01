@@ -1,0 +1,82 @@
+name: OSONBUY Product Manager
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: "Амалиёт"
+        required: true
+        type: choice
+        options:
+          - add
+          - update
+          - delete
+      product_id:
+        description: "ID-и маҳсулот (масалан: item-003)"
+        required: true
+        type: string
+      product_json:
+        description: "Барои add/update: JSON-и пурраи як маҳсулот"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  manage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get repository
+        uses: actions/checkout@v4
+
+      - name: Add, update or delete product
+        env:
+          OPERATION: ${{ inputs.operation }}
+          PRODUCT_ID: ${{ inputs.product_id }}
+          PRODUCT_JSON: ${{ inputs.product_json }}
+        run: |
+          set -e
+          test -f products.json || echo '{"store":"OSONBUY","currency":"TJS","products":[]}' > products.json
+
+          if [ "$OPERATION" = "delete" ]; then
+            jq --arg id "$PRODUCT_ID" \
+              '.products |= map(select(.id != $id))' products.json > products.tmp
+          else
+            echo "$PRODUCT_JSON" | jq -e --arg id "$PRODUCT_ID" \
+              'if (.id == $id and (.name|type == "string") and (.price|type == "number") and (.image|type == "string") and (.category|type == "string")) then . else error("Маълумоти маҳсулот нодуруст аст") end' > product.tmp
+
+            if [ "$OPERATION" = "add" ]; then
+              if jq -e --arg id "$PRODUCT_ID" '.products[] | select(.id == $id)' products.json >/dev/null; then
+                echo "Ин ID аллакай вуҷуд дорад"
+                exit 1
+              fi
+              jq --slurpfile p product.tmp '.products += $p' products.json > products.tmp
+            elif [ "$OPERATION" = "update" ]; then
+              jq --slurpfile p product.tmp \
+                '.products |= map(if .id == $p[0].id then $p[0] else . end)' products.json > products.tmp
+              if ! jq -e --arg id "$PRODUCT_ID" '.products[] | select(.id == $id)' products.tmp >/dev/null; then
+                echo "Маҳсулот бо ин ID ёфт нашуд"
+                exit 1
+              fi
+            else
+              echo "Амалиёт нодуруст аст"
+              exit 1
+            fi
+          fi
+
+          mv products.tmp products.json
+          jq empty products.json
+          rm -f product.tmp
+
+      - name: Save changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add products.json
+          if git diff --cached --quiet; then
+            echo "Тағйирот нест."
+          else
+            git commit -m "Manage OSONBUY products"
+   git push
+          fi

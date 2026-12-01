@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b20">
+  <meta name="description" content="OSONBUY — хариди осон аз Чин ба Тоҷикистон">
+  <title>OSONBUY — Хариди осон</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="./">OSON<span>BUY</span></a>
+    <nav>
+      <a href="#products">Маҳсулот</a>
+      <a href="#how">Чӣ тавр фармоиш диҳем?</a>
+      <a href="#contact">Тамос</a>
+    </nav>
+    <button class="cart-button" id="openCart">🛒 Сабад <b id="cartCount">0</b></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">ХАРИДИ ОСОН АЗ ЧИН</span>
+        <h1>Маҳсулоти дӯстдоштаатро <span>осон фармоиш деҳ.</span></h1>
+        <p>Ту интихоб мекунӣ — мо аз Чин фармоиш медиҳем ва ба Тоҷикистон мерасонем.</p>
+        <a class="primary-button" href="#products">Дидани маҳсулот <span>→</span></a>
+      </div>
+      <div class="hero-art">🛍️</div>
+    </section>
+
+    <section class="products-section" id="products">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">КАТАЛОГ</span>
+          <h2>Маҳсулоти мо</h2>
+        </div>
+        <input id="searchInput" type="search" placeholder="Ҷустуҷӯи маҳсулот...">
+      </div>
+      <div class="categories" id="categories">
+        <button class="category active" data-category="Ҳама">Ҳама</button>
+      </div>
+      <div id="productsGrid" class="products-grid">
+        <p class="loading">Маҳсулот бор шуда истодааст...</p>
+      </div>
+    </section>
+
+    <section class="how-section" id="how">
+      <span class="eyebrow">СЕ ҚАДАМИ ОСОН</span>
+      <h2>Чӣ тавр фармоиш диҳем?</h2>
+      <div class="steps">
+        <article><b>01</b><h3>Интихоб кун</h3><p>Маҳсулоти дилхоҳатро аз каталог интихоб намо.</p></article>
+        <article><b>02</b><h3>Заказ фирист</h3><p>Маълумоти худро пур карда, ба WhatsApp ё Telegram фирист.</p></article>
+        <article><b>03</b><h3>Қабул кун</h3><p>Мо бо ту тамос мегирем ва тарзи расониданро мувофиқа мекунем.</p></article>
+      </div>
+      <p class="notice">Нархҳо ва муҳлати расонидан пеш аз тасдиқи фармоиш бо муштарӣ мувофиқа карда мешаванд.</p>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <h2>Бо мо дар тамос бош</h2>
+      <p>Барои саволҳо ва маълумоти бештар:</p>
+      <div class="contact-links">
+        <a id="contactWhatsApp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a id="contactTelegram" href="#" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> OSONBUY. Ҳамаи ҳуқуқҳо ҳифз шудаанд.</footer>
+
+  <div class="modal" id="cartModal">
+    <div class="modal-box">
+      <button class="close" id="closeCart">×</button>
+      <h2>Сабади харид</h2>
+      <div id="cartItems"></div>
+      <div class="cart-total">Ҳамагӣ: <strong id="cartTotal">0 сомонӣ</strong></div>
+      <button class="primary-button full" id="checkoutButton">Идома додани фармоиш</button>
+    </div>
+  </div>
+
+  <div class="modal" id="checkoutModal">
+    <div class="modal-box">
+      <button class="close" id="closeCheckout">×</button>
+      <h2>Маълумоти фармоиш</h2>
+      <form id="checkoutForm">
+        <label>Ному насаб<input name="name" required maxlength="80" placeholder="Номи шумо"></label>
+        <label>Рақами телефон<input name="phone" required maxlength="25" placeholder="+992..."></label>
+        <label>Суроғаи расонидан<input name="address" required maxlength="180" placeholder="Шаҳр, кӯча..."></label>
+        <button class="primary-button full" type="submit">Тайёр кардани фармоиш</button>
+      </form>
+      <div id="sendOrder" class="send-order hidden">
+        <p>Акнун фармоишро ба яке аз роҳҳои зерин фирист:</p>
+        <a id="sendWhatsApp" class="primary-button full" target="_blank" rel="noopener">Фиристодан ба WhatsApp</a>
+        <a id="sendTelegram" class="telegram-button full" target="_blank" rel="noopener">Фиристодан ба Telegram</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
