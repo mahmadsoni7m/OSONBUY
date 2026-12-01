@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100b20">
+<title>OSONBUY Uploader</title>
+<style>
+:root{--bg:#100b20;--panel:#1d1533;--purple:#9b72ff;--text:#f8f5ff;--muted:#b8adc9;--line:#ffffff20}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,Arial}
+header{padding:18px 5%;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;background:#100b20}
+.logo{font-size:23px;font-weight:900}.logo span{color:var(--purple)}
+main{max-width:1000px;margin:30px auto;padding:0 16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px;margin-bottom:18px}
+h2{margin:0 0 15px;font-size:21px}
+small,.muted{color:var(--muted)}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
+input,textarea,select{width:100%;padding:12px;background:#100b20;color:white;border:1px solid var(--line);border-radius:10px;font:inherit;outline:none}
+input:focus,textarea:focus{border-color:var(--purple)}
+textarea{min-height:75px;resize:vertical}
+button{border:0;border-radius:10px;padding:12px 16px;color:white;background:#7546dc;font-weight:700;font:inherit;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#33264d}.danger{background:#a63753}.success{background:#197b59}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.status{font-size:13px;padding:9px 12px;border-radius:9px;background:#100b20;color:var(--muted);margin-top:12px;overflow-wrap:anywhere}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.product{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#171027}
+.product img{width:100%;height:155px;object-fit:cover;background:#100b20}
+.product-info{padding:13px}
+.product-info h3{margin:0 0 7px;font-size:16px}
+.price{color:#c5aaff;font-weight:800}
+.actions{display:flex;gap:7px;margin-top:12px}
+.actions button{flex:1;padding:9px 5px;font-size:13px}
+#saveBtn{width:100%;margin-top:15px}
+#connectBtn{width:100%;margin-top:14px}
+.file-note{font-size:12px;color:var(--muted);margin-top:6px}
+.preview{width:100%;max-height:180px;object-fit:contain;border-radius:10px;margin-top:10px;background:#100b20}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:500px){.panel{padding:15px}.row{flex-direction:column;align-items:stretch}.row>*{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">OSON<span>BUY</span> <small>UPLOADER</small></div>
+  <a href="../" style="color:#c5aaff;text-decoration:none">← Сомона</a>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>🔐 Пайвастшавӣ ба GitHub</h2>
+    <p class="muted">Репозитория: <b>mahmadsoni7m/OSONBUY</b> · Branch: <b>main</b></p>
+    <label>GitHub Personal Access Token</label>
+    <input id="token" type="password" autocomplete="off" placeholder="github_pat_...">
+    <div class="row" style="margin-top:12px">
+      <button id="connectBtn">Пайваст шудан</button>
+      <button id="disconnectBtn" class="secondary hidden">Баромадан</button>
+    </div>
+    <div id="connectionStatus" class="status">Ҳоло пайваст нест.</div>
+    <p class="file-note">Токен танҳо дар хотираи ҳамин саҳифа нигоҳ дошта мешавад. Саҳифаро пӯшӣ ё «Баромадан»-ро пахш кунӣ, он тоза мешавад.</p>
+  </section>
+
+  <section id="manager" class="hidden">
+    <section class="panel">
+      <h2 id="formTitle">➕ Иловаи маҳсулот</h2>
+      <form id="productForm">
+        <label>ID маҳсулот</label>
+        <input id="productId" required placeholder="misol: item-003">
+        <label>Номи маҳсулот</label>
+        <input id="productName" required maxlength="120" placeholder="Номи маҳсулот">
+        <div class="row">
+          <div><label>Категория</label><input id="productCategory" required placeholder="Электроника"></div>
+          <div><label>Нарх (сомонӣ)</label><input id="productPrice" type="number" min="0" step="0.01" required placeholder="85"></div>
+        </div>
+        <div class="row">
+          <div><label>Нархи пешина (ихтиёрӣ)</label><input id="productOldPrice" type="number" min="0" step="0.01" placeholder="110"></div>
+          <div><label>Мавҷудият</label>
+            <select id="productAvailable"><option value="true">Фаъол</option><option value="false">Ғайрифаъол</option></select>
+          </div>
+        </div>
+        <label>Тавсиф</label>
+        <textarea id="productDescription" maxlength="500" placeholder="Тавсифи маҳсулот..."></textarea>
+        <label>Сурати маҳсулот</label>
+        <input id="productImage" type="file" accept="image/jpeg,image/png,image/webp">
+        <div class="file-note">Сурат ба assets/products/ бор карда мешавад. Андозаи ҳадди аксар: 5 MB.</div>
+        <img id="imagePreview" class="preview hidden" alt="Пешнамоиши сурат">
+        <div class="row" style="margin-top:14px">
+          <button id="saveBtn" type="submit">💾 Сабт кардан дар GitHub</button>
+          <button id="cancelEdit" type="button" class="secondary hidden">Бекор кардан</button>
+        </div>
+      </form>
+      <div id="saveStatus" class="status">Барои оғоз ба GitHub пайваст шав.</div>
+    </section>
+
+    <section class="panel">
+      <div class="row">
+        <div><h2>📦 Маҳсулот</h2><small id="productCount">0 маҳсулот</small></div>
+        <button id="reloadBtn" class="secondary">↻ Навсозӣ</button>
+      </div>
+      <div id="productsList" class="grid" style="margin-top:18px"></div>
+    </section>
+  </section>
+</main>
+<footer>OSONBUY Uploader · GitHub API · Токенро ба касе нафирист!</footer>
+
+<script>
+(() => {
+"use strict";
+
+const OWNER = "mahmadsoni7m";
+const REPO = "OSONBUY";
+const BRANCH = "main";
+const API = "https://api.github.com";
+let token = "";
+let products = [];
+let editingId = null;
+
+const $ = id => document.getElementById(id);
+const status = (id, message) => { $(id).textContent = message; };
+const headers = () => ({
+  "Authorization": `Bearer ${token}`,
+  "Accept": "application/vnd.github+json",
+  "X-GitHub-Api-Version": "2022-11-28"
+});
+
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+async function api(path, options = {}) {
+  const response = await fetch(API + path, {
+    ...options,
+    headers: {...headers(), ...(options.headers || {})}
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data.message || `GitHub API error: ${response.status}`);
+  }
+  return data;
+}
+
+function repoPath(path) {
+  return `/repos/${OWNER}/${REPO}/contents/${path.split("/").map(encodeURIComponent).join("/")}`;
+}
+
+async function getFile(path) {
+  const data = await api(`${repoPath(path)}?ref=${encodeURIComponent(BRANCH)}`);
+  const binary = atob(data.content.replace(/\n/g, ""));
+  const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+  return {sha:data.sha, text:new TextDecoder().decode(bytes)};
+}
+
+function toBase64(text) {
+  const bytes = new TextEncoder().encode(text);
+  let binary = "";
+  bytes.forEach(b => binary += String.fromCharCode(b));
+  return btoa(binary);
+}
+
+async function putText(path, text, message) {
+  let sha;
+  try { sha = (await getFile(path)).sha; }
+  catch (e) { if (!String(e.message).includes("Not Found")) throw e; }
+
+  const body = {message, content:toBase64(text), branch:BRANCH};
+  if (sha) body.sha = sha;
+  return api(repoPath(path), {method:"PUT", body:JSON.stringify(body)});
+}
+
+async function uploadImage(file, id) {
+  if (!file) return null;
+  if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
+    throw new Error("Формати сурат бояд JPG, PNG ё WEBP бошад.");
+  }
+  if (file.size > 5 * 1024 * 1024) throw new Error("Сурат аз 5 MB калон аст.");
+
+  const ext = file.type === "image/png" ? "png" :
+              file.type === "image/webp" ? "webp" : "jpg";
+  const path = `assets/products/${id}.${ext}`;
+  const base64 = await new Promise((resolve,reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(",")[1]);
+    reader.onerror = () => reject(new Error("Хондани сурат нашуд."));
+    reader.readAsDataURL(file);
+  });
+
+  let sha;
+  try { sha = (await getFile(path)).sha; }
+  catch (e) { if (!String(e.message).includes("Not Found")) throw e; }
+
+  const body = {
+    message:`Upload product image: ${id}`,
+    content:base64,
+    branch:BRANCH
+  };
+  if (sha) body.sha = sha;
+  await api(repoPath(path), {method:"PUT", body:JSON.stringify(body)});
+  return path;
+}
+
+async function loadProducts() {
+  status("saveStatus","Каталоги маҳсулот бор шуда истодааст...");
+  const file = await getFile("products.json");
+  const data = JSON.parse(file.text);
+  products = Array.isArray(data.products) ? data.products : [];
+  renderProducts();
+  status("saveStatus","Каталог нав шуд. Метавонӣ маҳсулотро идора кунӣ.");
+}
+
+function renderProducts() {
+  $("productCount").textContent = `${products.length} маҳсулот`;
+  $("productsList").innerHTML = products.map(p => `
+    <article class="product">
+      <img src="../${safe(p.image)}" alt="${safe(p.name)}"
+           onerror="this.style.opacity='.25'">
+      <div class="product-info">
+        <h3>${safe(p.name)}</h3>
+        <div class="price">${Number(p.price).toLocaleString("tg-TJ")} сомонӣ</div>
+        <small>${safe(p.category)} · ${p.available === false ? "Ғайрифаъол" : "Фаъол"}</small>
+        <div class="actions">
+          <button class="secondary" data-edit="${safe(p.id)}">Таҳрир</button>
+          <button class="danger" data-delete="${safe(p.id)}">Нест кардан</button>
+        </div>
+      </div>
+    </article>`).join("") || "<p class='muted'>Ҳоло маҳсулот нест.</p>";
+}
+
+function resetForm() {
+  editingId = null;
+  $("productForm").reset();
+  $("productId").disabled = false;
+  $("formTitle").textContent = "➕ Иловаи маҳсулот";
+  $("saveBtn").textContent = "💾 Сабт кардан дар GitHub";
+  $("cancelEdit").classList.add("hidden");
+  $("imagePreview").classList.add("hidden");
+  $("imagePreview").src = "";
+}
+
+function editProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  editingId = id;
+  $("productId").value = p.id;
+  $("productId").disabled = true;
+  $("productName").value = p.name || "";
+  $("productCategory").value = p.category || "";
+  $("productPrice").value = p.price ?? "";
+  $("productOldPrice").value = p.oldPrice ?? "";
+  $("productDescription").value = p.description || "";
+  $("productAvailable").value = String(p.available !== false);
+  $("formTitle").textContent = "✏️ Таҳрири маҳсулот";
+  $("saveBtn").textContent = "Нав кардани маҳсулот";
+  $("cancelEdit").classList.remove("hidden");
+  if (p.image) {
+    $("imagePreview").src = "../" + p.image;
+    $("imagePreview").classList.remove("hidden");
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("connectBtn").addEventListener("click", async () => {
+  const entered = $("token").value.trim();
+  if (!entered) return status("connectionStatus","Аввал GitHub Token-ро ворид кун.");
+  $("connectBtn").disabled = true;
+  status("connectionStatus","Пайвастшавӣ санҷида мешавад...");
+  token = entered;
+  try {
+    const repo = await api(`/repos/${OWNER}/${REPO}`);
+    if (repo.full_name.toLowerCase() !== `${OWNER}/${REPO}`.toLowerCase()) {
+      throw new Error("Репозитория нодуруст аст.");
+    }
+    await loadProducts();
+    $("connectionStatus").textContent = `Пайваст шуд: ${repo.full_name}`;
+    $("manager").classList.remove("hidden");
+    $("disconnectBtn").classList.remove("hidden");
+    $("token").value = "";
+    $("token").disabled = true;
+    $("connectBtn").classList.add("hidden");
+  } catch (e) {
+    token = "";
+    status("connectionStatus","Хато: " + e.message);
+  } finally {
+    $("connectBtn").disabled = false;
+  }
+});
+
+$("disconnectBtn").addEventListener("click", () => {
+  token = "";
+  products = [];
+  $("manager").classList.add("hidden");
+  $("disconnectBtn").classList.add("hidden");
+  $("connectBtn").classList.remove("hidden");
+  $("token").disabled = false;
+  $("token").value = "";
+  status("connectionStatus","Аз GitHub ҷудо шудӣ. Токен аз хотираи саҳифа тоза шуд.");
+  resetForm();
+});
+
+$("productImage").addEventListener("change", () => {
+  const file = $("productImage").files[0];
+  if (!file) return;
+  $("imagePreview").src = URL.createObjectURL(file);
+  $("imagePreview").classList.remove("hidden");
+});
+
+$("productForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!token) return alert("Аввал ба GitHub пайваст шав.");
+
+  const id = $("productId").value.trim();
+  if (!/^[a-zA-Z0-9_-]+$/.test(id)) return alert("ID танҳо ҳарф, рақам, _ ва - дошта метавонад.");
+
+  const old = products.find(p => p.id === id);
+  const file = $("productImage").files[0];
+  if (!old && !file) return alert("Барои маҳсулоти нав сурат интихоб кун.");
+
+  const price = Number($("productPrice").value);
+  const oldPriceText = $("productOldPrice").value;
+  if (!Number.isFinite(price) || price < 0) return alert("Нарх нодуруст аст.");
+
+  const button = $("saveBtn");
+  button.disabled = true;
+  try {
+    status("saveStatus","Маълумот ба GitHub фиристода мешавад...");
+    let image = old?.image || "";
+    if (file) image = await uploadImage(file,id);
+
+    const product = {
+      id,
+      name:$("productName").value.trim(),
+      category:$("productCategory").value.trim(),
+      price,
+      oldPrice:oldPriceText ? Number(oldPriceText) : null,
+      image,
+      description:$("productDescription").value.trim(),
+      available:$("productAvailable").value === "true"
+    };
+
+    if (!product.name || !product.category || !product.image) {
+      throw new Error("Ном, категория ва сурат ҳатмист.");
+    }
+
+    const index = products.findIndex(p => p.id === id);
+    if (index >= 0) products[index] = product;
+    else products.push(product);
+
+    const current = await getFile("products.json");
+    const data = JSON.parse(current.text);
+    data.products = products;
+    await putText("products.json",JSON.stringify(data,null,2),
+      `${index >= 0 ? "Update" : "Add"} OSONBUY product: ${id}`);
+
+    renderProducts();
+    resetForm();
+    status("saveStatus","Муваффақият! Маҳсулот ба GitHub сабт шуд. Нашри сайт оғоз мешавад.");
+  } catch (err) {
+    status("saveStatus","Хато: " + err.message);
+    await loadProducts().catch(()=>{});
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$("productsList").addEventListener("click", async e => {
+  const edit = e.target.closest("[data-edit]");
+  const del = e.target.closest("[data-delete]");
+  if (edit) editProduct(edit.dataset.edit);
+  if (del) {
+    const id = del.dataset.delete;
+    if (!confirm(`Маҳсулоти ${id} нест карда шавад?`)) return;
+    del.disabled = true;
+    try {
+      const file = await getFile("products.json");
+      const data = JSON.parse(file.text);
+      data.products = data.products.filter(p => p.id !== id);
+      await putText("products.json",JSON.stringify(data,null,2),`Delete OSONBUY product: ${id}`);
+      products = data.products;
+      renderProducts();
+      status("saveStatus","Маҳсулот нест карда шуд. Сайт нав мешавад.");
+      if (editingId === id) resetForm();
+    } catch(err) {
+      status("saveStatus","Хато: " + err.message);
+      del.disabled = false;
+    }
+  }
+});
+
+$("cancelEdit").addEventListener("click",resetForm);
+$("reloadBtn").addEventListener("click",() => loadProducts().catch(e => status("saveStatus","Хато: "+e.message)));
+})();
+</script>
+</body>
+</html>
