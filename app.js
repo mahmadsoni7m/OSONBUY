@@ -8,7 +8,7 @@ let cart = JSON.parse(localStorage.getItem("osonbuy_cart") || "{}");
 let activeCategory = "Ҳама";
 
 const $ = (id) => document.getElementById(id);
-const money = (n) => `${Number(n).toLocaleString("tg-TJ")} сомонӣ`;
+const money = (n) => `${Number(n || 0).toLocaleString("tg-TJ")} сомонӣ`;
 
 async function loadProducts() {
   try {
@@ -38,23 +38,32 @@ function escapeHtml(value) {
   })[c]);
 }
 
+function productImage(p) {
+  const images = Array.isArray(p.images) ? p.images.filter(Boolean) : [];
+  return images[0] || p.image || "";
+}
+
 function renderProducts() {
   const query = $("searchInput").value.trim().toLowerCase();
   const visible = products.filter(p =>
     p.available !== false &&
     (activeCategory === "Ҳама" || p.category === activeCategory) &&
-    `${p.name} ${p.description} ${p.category}`.toLowerCase().includes(query)
+    `${p.name || ""} ${p.description || ""} ${p.category || ""}`.toLowerCase().includes(query)
   );
 
   $("productsGrid").innerHTML = visible.length ? visible.map(p => `
     <article class="product-card">
-      <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy"
-           onerror="this.src='https://placehold.co/600x400/1d1533/f8f5ff?text=OSONBUY'">
+      <a class="product-card-link" href="product.html?id=${encodeURIComponent(p.id)}" aria-label="Дидани ${escapeHtml(p.name)}">
+        <img src="${escapeHtml(productImage(p))}" alt="${escapeHtml(p.name)}" loading="lazy"
+             onerror="this.src='https://placehold.co/600x400/1d1533/f8f5ff?text=OSONBUY'">
+      </a>
       <div class="product-info">
-        <h3>${escapeHtml(p.name)}</h3>
+        <h3><a href="product.html?id=${encodeURIComponent(p.id)}">${escapeHtml(p.name)}</a></h3>
         <p>${escapeHtml(p.description || "")}</p>
+        <div class="product-stats"><span>❤️ ${Number(p.likes || 0)}</span><span>👁 ${Number(p.views || 0)}</span></div>
         <span class="price">${money(p.price)}</span>
         ${p.oldPrice ? `<span class="old-price">${money(p.oldPrice)}</span>` : ""}
+        <a class="detail-button" href="product.html?id=${encodeURIComponent(p.id)}">Тафсилоти маҳсулот</a>
         <button class="primary-button add-button" data-add="${escapeHtml(p.id)}">Ба сабад илова кун</button>
       </div>
     </article>`).join("") : `<p class="loading">Маҳсулот ёфт нашуд.</p>`;
@@ -66,7 +75,7 @@ function saveCart() {
 }
 
 function addToCart(id) {
-  const product = products.find(p => p.id === id);
+  const product = products.find(p => String(p.id) === String(id));
   if (!product) return;
   cart[id] = (cart[id] || 0) + 1;
   saveCart();
@@ -76,7 +85,7 @@ function renderCart() {
   const count = Object.values(cart).reduce((a, b) => a + b, 0);
   $("cartCount").textContent = count;
   const items = Object.entries(cart).map(([id, qty]) => {
-    const p = products.find(item => item.id === id);
+    const p = products.find(item => String(item.id) === String(id));
     return p ? { ...p, qty } : null;
   }).filter(Boolean);
 
@@ -96,11 +105,11 @@ function renderCart() {
 
 function orderText(customer) {
   const items = Object.entries(cart).map(([id, qty]) => {
-    const p = products.find(item => item.id === id);
+    const p = products.find(item => String(item.id) === String(id));
     return p ? `• ${p.name} — ${qty} дона × ${p.price} = ${p.price * qty} сомонӣ` : "";
   }).filter(Boolean);
   const total = Object.entries(cart).reduce((sum, [id, qty]) => {
-    const p = products.find(item => item.id === id);
+    const p = products.find(item => String(item.id) === String(id));
     return sum + (p ? Number(p.price) * qty : 0);
   }, 0);
 
@@ -127,7 +136,10 @@ $("categories").addEventListener("click", e => {
 
 $("productsGrid").addEventListener("click", e => {
   const btn = e.target.closest("[data-add]");
-  if (btn) addToCart(btn.dataset.add);
+  if (btn) {
+    e.preventDefault();
+    addToCart(btn.dataset.add);
+  }
 });
 
 $("cartItems").addEventListener("click", e => {

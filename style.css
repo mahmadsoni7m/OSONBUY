@@ -107,3 +107,29 @@ footer { text-align: center; padding: 25px; color: var(--muted); font-size: 13px
   .steps { grid-template-columns: 1fr; }
   .product-card img { height: 145px; }
 }
+
+
+/* OSONBUY product details and gallery */
+.product-card-link { display:block; }
+.product-info h3 a { color:inherit; }
+.product-stats,.detail-stats { display:flex; gap:16px; color:var(--muted); font-size:13px; margin:8px 0 10px; }
+.detail-button { display:flex; justify-content:center; align-items:center; width:100%; margin-top:12px; padding:11px 14px; border:1px solid #9b72ff66; border-radius:11px; color:#d9c8ff; font-weight:700; font-size:13px; }
+.detail-button:hover { background:#9b72ff18; }
+.detail-page { min-height:65vh; padding:35px 8% 70px; }
+.back-link { display:inline-block; color:#c9b4ff; margin-bottom:22px; }
+.detail-loading { color:var(--muted); padding:35px 0; }
+.detail-layout { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr); gap:38px; align-items:start; }
+.detail-gallery,.detail-info { min-width:0; }
+.detail-main-image { width:100%; max-height:560px; aspect-ratio:1/1; object-fit:contain; background:#1d1533; border:1px solid #ffffff18; border-radius:18px; }
+.detail-thumbnails { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+.thumb { width:76px; height:76px; padding:3px; border:1px solid #ffffff25; border-radius:11px; background:#1d1533; overflow:hidden; cursor:pointer; }
+.thumb.selected { border:2px solid var(--purple); }
+.thumb img { width:100%; height:100%; object-fit:cover; border-radius:7px; }
+.detail-info h1 { font-size:clamp(30px,4vw,46px); margin:12px 0; overflow-wrap:anywhere; }
+.detail-price { font-size:27px; font-weight:900; color:#c5aaff; margin:16px 0; }
+.detail-price del { font-size:15px; color:#8e849d; margin-left:8px; }
+.detail-description { color:var(--muted); line-height:1.8; white-space:pre-wrap; }
+.detail-availability { color:#54d6a0; font-size:14px; }
+.detail-order { margin-top:12px; width:100%; }
+.detail-note { color:var(--muted); font-size:12px; line-height:1.6; }
+@media(max-width:760px) { .detail-layout { grid-template-columns:1fr; gap:24px; } .detail-page { padding:25px 5% 55px; } .detail-main-image { max-height:430px; } }
