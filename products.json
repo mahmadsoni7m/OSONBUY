@@ -1,5 +1,15 @@
 [
   {
+    "id": "product-09084",
+    "name": "соат",
+    "category": "фри фаер",
+    "price": 5,
+    "oldPrice": 6,
+    "description": "ичич ч чтччлч в аҳвдвлу в влвҳвҳв\nузвзвда в вӣвҳвла влаҳвдва втвшвшв в влвҳуҳ уоууҳҷҳ",
+    "available": true,
+    "image": "assets/products/product-09084.webp"
+  },
+  {
     "id": "product-33480",
     "name": "соат",
     "category": "соатҳо",
