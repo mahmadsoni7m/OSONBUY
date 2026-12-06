@@ -15,7 +15,7 @@ async function loadProducts() {
     const response = await fetch("./products.json", { cache: "no-store" });
     if (!response.ok) throw new Error("products.json дастрас нест");
     const data = await response.json();
-    products = Array.isArray(data.products) ? data.products : [];
+    products = Array.isArray(data) ? data : (Array.isArray(data.products) ? data.products : []);
     renderCategories();
     renderProducts();
     renderCart();
