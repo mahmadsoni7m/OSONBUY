@@ -1,5 +1,15 @@
 [
   {
+    "id": "sensipro-86042",
+    "name": "sensipro",
+    "category": "фри фаер",
+    "price": 22,
+    "oldPrice": 25,
+    "description": "аарр. гт оҳҳ тшӣтго рнл ш7 тг6отоҳдти и55о",
+    "available": true,
+    "image": "assets/products/sensipro-86042.webp"
+  },
+  {
     "id": "product-09084",
     "name": "соат",
     "category": "фри фаер",
