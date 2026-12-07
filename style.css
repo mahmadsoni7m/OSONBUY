@@ -133,3 +133,137 @@ footer { text-align: center; padding: 25px; color: var(--muted); font-size: 13px
 .detail-order { margin-top:12px; width:100%; }
 .detail-note { color:var(--muted); font-size:12px; line-height:1.6; }
 @media(max-width:760px) { .detail-layout { grid-template-columns:1fr; gap:24px; } .detail-page { padding:25px 5% 55px; } .detail-main-image { max-height:430px; } }
+
+/* ===== OSONBUY NEON PRO ===== */
+
+:root {
+  --neon-cyan: #38e8ff;
+  --neon-purple: #a879ff;
+  --neon-pink: #ff4fd8;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 15% 0%, #251344 0, transparent 40%),
+    radial-gradient(ellipse at 90% 30%, #082b3a55, transparent 35%),
+    #0b0813;
+}
+
+.product-card {
+  border: 1px solid #a879ff45;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: .3s ease;
+  box-shadow: 0 10px 30px #0005;
+}
+
+.product-card:hover {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 20px #38e8ff55;
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  transition: transform .4s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.04);
+}
+
+.product-info h3,
+.product-info h3 a {
+  color: white;
+}
+
+.primary-button,
+.detail-button,
+.cart-button {
+  border: 1px solid #38e8ff88;
+  box-shadow: 0 0 12px #38e8ff30;
+  transition: .25s ease;
+}
+
+.primary-button:hover,
+.detail-button:hover,
+.cart-button:hover {
+  box-shadow: 0 0 22px #38e8ff88;
+  transform: translateY(-2px);
+}
+
+.price {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px #38e8ff66;
+}
+
+.product-stats,
+.detail-stats {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.stat-action,
+.stat-display {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  color: var(--neon-cyan);
+}
+
+.stat-action {
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.stat-action:hover,
+.stat-action.is-liked {
+  color: var(--neon-pink);
+  filter: drop-shadow(0 0 8px #ff4fd8);
+}
+
+.neon-icon {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 5px currentColor);
+}
+
+.detail-layout {
+  border: 1px solid #a879ff55;
+  border-radius: 20px;
+  box-shadow: 0 0 25px #a879ff20;
+}
+
+.thumb {
+  transition: .2s ease;
+}
+
+.thumb:hover,
+.thumb.selected {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 12px #38e8ff77;
+}
+
+.hero h1 span {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 18px #38e8ff88;
+}
+
+@keyframes neonPulse {
+  0%, 100% { box-shadow: 0 0 8px #38e8ff33; }
+  50% { box-shadow: 0 0 22px #38e8ff88; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
