@@ -267,3 +267,232 @@ body {
     transition: none !important;
   }
 }
+
+/* =====================================
+   OSONBUY — LUXURY DARK GOLD
+   ===================================== */
+
+:root {
+  --bg: #0b0b0c;
+  --surface: #151516;
+  --surface-2: #1d1c1a;
+  --gold: #d6b36a;
+  --gold-light: #f0d99c;
+  --text: #f5f1e8;
+  --muted: #a49d91;
+  --border: rgba(214,179,106,.2);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0b0b0c !important;
+  color: var(--text) !important;
+  background-image:
+    radial-gradient(ellipse at 50% -20%, rgba(214,179,106,.10), transparent 55%) !important;
+}
+
+.header {
+  background: rgba(11,11,12,.94) !important;
+  border-bottom: 1px solid var(--border) !important;
+  backdrop-filter: blur(18px);
+}
+
+.logo {
+  color: #f5f1e8 !important;
+  letter-spacing: 2px;
+}
+
+.logo span,
+.eyebrow {
+  color: var(--gold) !important;
+}
+
+nav a,
+.back-link {
+  color: #c8c0b2 !important;
+  transition: color .25s ease;
+}
+
+nav a:hover,
+.back-link:hover {
+  color: var(--gold-light) !important;
+}
+
+button,
+.primary-button,
+.cart-button {
+  background: linear-gradient(135deg,#b99550,#e2c783) !important;
+  color: #17130c !important;
+  border: 1px solid #e7cc8d !important;
+  border-radius: 12px !important;
+  box-shadow: 0 5px 22px rgba(214,179,106,.13);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+button:hover,
+.primary-button:hover,
+.cart-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(214,179,106,.25);
+}
+
+input,
+textarea,
+select {
+  background: #171716 !important;
+  color: #f5f1e8 !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--gold) !important;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(214,179,106,.10);
+}
+
+.product-card {
+  background: linear-gradient(145deg,#1a1917,#111111) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 17px !important;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,.22);
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(214,179,106,.65) !important;
+  box-shadow: 0 15px 35px rgba(0,0,0,.4);
+}
+
+.product-card img {
+  transition: transform .5s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.045);
+}
+
+.product-card h3,
+.product-card h2 {
+  color: #f5f1e8 !important;
+}
+
+.price,
+.product-price,
+.detail-price {
+  color: var(--gold-light) !important;
+  font-weight: 800;
+}
+
+.product-stats,
+.detail-stats {
+  color: #c5b99f !important;
+}
+
+.stat-action,
+.stat-display {
+  color: var(--gold) !important;
+}
+
+.detail-page {
+  color: var(--text);
+}
+
+.detail-layout {
+  background: linear-gradient(145deg,#191817,#101010);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.3);
+}
+
+.detail-main-image {
+  border-radius: 15px;
+  border: 1px solid var(--border);
+}
+
+.thumb {
+  background: #191817 !important;
+  border: 1px solid var(--border) !important;
+}
+
+.thumb.selected {
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 12px rgba(214,179,106,.2);
+}
+
+.detail-info h1 {
+  color: #f5f1e8;
+}
+
+.detail-description,
+.detail-note,
+.detail-availability {
+  color: #b9b1a4;
+}
+
+.modal {
+  background: rgba(0,0,0,.8);
+  backdrop-filter: blur(8px);
+}
+
+.modal-content,
+.cart-content {
+  background: #171615 !important;
+  color: #f5f1e8 !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 18px !important;
+}
+
+footer {
+  background: #090909 !important;
+  color: #918878 !important;
+  border-top: 1px solid var(--border);
+}
+
+.neon-icon {
+  color: var(--gold) !important;
+  filter: none !important;
+}
+
+::selection {
+  background: #d6b36a;
+  color: #15110a;
+}
+
+@media (max-width: 700px) {
+  .header {
+    padding: 12px 14px !important;
+  }
+
+  .detail-layout {
+    padding: 13px;
+    gap: 18px;
+  }
+
+  .product-card {
+    border-radius: 13px !important;
+  }
+
+  .primary-button,
+  .cart-button {
+    min-height: 43px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
