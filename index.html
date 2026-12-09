@@ -2,101 +2,135 @@
 <html lang="tg">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#100b20">
-  <meta name="description" content="OSONBUY — хариди осон аз Чин ба Тоҷикистон">
-  <title>OSONBUY — Хариди осон</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0907">
+  <meta name="description" content="OSONBUY — хариди осон аз Чин ба Тоҷикистон. Маҳсулотро интихоб кунед ва фармоиш диҳед.">
+  <meta property="og:title" content="OSONBUY — Хариди осон аз Чин">
+  <meta property="og:description" content="Фармоиши маҳсулот аз Чин бо расонидан ба Тоҷикистон.">
+  <meta property="og:type" content="website">
+  <title>OSONBUY — Хариди осон аз Чин</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c9a24a'/%3E%3Cpath d='M20 18h24l6 10-18 20L14 28z' fill='none' stroke='%231a1306' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="header">
-    <a class="logo" href="./">OSON<span>BUY</span></a>
-    <nav>
-      <a href="#products">Маҳсулот</a>
-      <a href="#how">Чӣ тавр фармоиш диҳем?</a>
-      <a href="#contact">Тамос</a>
-    </nav>
-    <button class="cart-button" id="openCart">🛒 Сабад <b id="cartCount">0</b></button>
+    <div class="wrap header-in">
+      <a class="logo" href="./" aria-label="OSONBUY — саҳифаи асосӣ"><span class="mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l3 5-9 11L3 9l3-5Z"/><path d="M3 9h18M9 4l3 5 3-5"/></svg></span><span>OSON<em>BUY</em></span></a>
+      <nav class="nav" aria-label="Меню">
+        <a href="#catalog">Маҳсулот</a>
+        <a href="#how">Чӣ тавр фармоиш диҳем?</a>
+        <a href="#contact">Тамос</a>
+      </nav>
+      <form class="search" id="searchForm" role="search" action="./" method="get">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label class="sr" for="searchInput">Ҷустуҷӯи маҳсулот</label>
+        <input id="searchInput" name="q" type="search" placeholder="Ҷустуҷӯи маҳсулот..." autocomplete="off" maxlength="60">
+      </form>
+      <button class="icon-btn cart-top" type="button" data-open-cart aria-label="Сабад">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>
+        <b class="badge hidden" data-cart-badge>0</b>
+      </button>
+    </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero-content">
-        <span class="eyebrow">ХАРИДИ ОСОН АЗ ЧИН</span>
-        <h1>Маҳсулоти дӯстдоштаатро <span>осон фармоиш деҳ.</span></h1>
-        <p>Ту интихоб мекунӣ — мо аз Чин фармоиш медиҳем ва ба Тоҷикистон мерасонем.</p>
-        <a class="primary-button" href="#products">Дидани маҳсулот <span>→</span></a>
-      </div>
-      <div class="hero-art">🛍️</div>
-    </section>
-
-    <section class="products-section" id="products">
-      <div class="section-heading">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="wrap hero-grid">
         <div>
-          <span class="eyebrow">КАТАЛОГ</span>
-          <h2>Маҳсулоти мо</h2>
+          <h1 id="heroTitle">Аз Чин то Тоҷикистон — <b>хариди осон</b> ва боэътимод</h1>
+          <p>Маҳсулоти дилхоҳатонро интихоб кунед. Мо онро аз Чин фармоиш медиҳем ва ба Тоҷикистон мерасонем.</p>
+          <div class="hero-cta">
+            <a class="btn btn-gold" href="#catalog">Дидани маҳсулот <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-line" href="#how">Чӣ тавр фармоиш диҳем?</a>
+          </div>
+          <div class="hero-perks">
+            <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Фармоиш аз Чин</span>
+            <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>Расонидан ба Тоҷикистон</span>
+            <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2.2 2.2L15 10"/></svg>Нарх пеш аз тасдиқ мувофиқа мешавад</span>
+          </div>
         </div>
-        <input id="searchInput" type="search" placeholder="Ҷустуҷӯи маҳсулот...">
-      </div>
-      <div class="categories" id="categories">
-        <button class="category active" data-category="Ҳама">Ҳама</button>
-      </div>
-      <div id="productsGrid" class="products-grid">
-        <p class="loading">Маҳсулот бор шуда истодааст...</p>
+        <div class="showcase" id="showcase" aria-live="polite"><div class="showcase-frame"><div class="showcase-empty">OB</div></div></div>
       </div>
     </section>
 
-    <section class="how-section" id="how">
-      <span class="eyebrow">СЕ ҚАДАМИ ОСОН</span>
-      <h2>Чӣ тавр фармоиш диҳем?</h2>
-      <div class="steps">
-        <article><b>01</b><h3>Интихоб кун</h3><p>Маҳсулоти дилхоҳатро аз каталог интихоб намо.</p></article>
-        <article><b>02</b><h3>Заказ фирист</h3><p>Маълумоти худро пур карда, ба WhatsApp ё Telegram фирист.</p></article>
-        <article><b>03</b><h3>Қабул кун</h3><p>Мо бо ту тамос мегирем ва тарзи расониданро мувофиқа мекунем.</p></article>
+    <section class="section" id="categoriesSection" aria-labelledby="catTitle">
+      <div class="wrap">
+        <div class="sec-head"><div><h2 id="catTitle">Категорияҳо</h2><p>Бахши дилхоҳро интихоб кунед.</p></div></div>
+        <div class="cat-row" id="catTiles"></div>
       </div>
-      <p class="notice">Нархҳо ва муҳлати расонидан пеш аз тасдиқи фармоиш бо муштарӣ мувофиқа карда мешаванд.</p>
     </section>
 
-    <section class="contact-section" id="contact">
-      <h2>Бо мо дар тамос бош</h2>
-      <p>Барои саволҳо ва маълумоти бештар:</p>
-      <div class="contact-links">
-        <a id="contactWhatsApp" href="#" target="_blank" rel="noopener">WhatsApp</a>
-        <a id="contactTelegram" href="#" target="_blank" rel="noopener">Telegram</a>
+    <section class="section alt hidden" id="featuredSection" aria-labelledby="featTitle">
+      <div class="wrap">
+        <div class="sec-head"><div><h2 id="featTitle">Маҳсулоти интихобшуда</h2><p>Машҳуртарин ва беҳтаринҳо.</p></div></div>
+        <div class="grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <section class="section hidden" id="latestSection" aria-labelledby="latestTitle">
+      <div class="wrap">
+        <div class="sec-head"><div><h2 id="latestTitle">Маҳсулоти нав</h2><p>Охирин илова шудаҳо.</p></div></div>
+        <div class="grid" id="latestGrid"></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="catalog" aria-labelledby="catalogTitle">
+      <div class="wrap">
+        <div class="sec-head"><div><h2 id="catalogTitle">Ҳамаи маҳсулот</h2><p id="catalogInfo"></p></div></div>
+        <div class="toolbar">
+          <div class="chips" id="chips" role="tablist" aria-label="Категорияҳо"><button class="chip on" data-category="Ҳама">Ҳама</button></div>
+          <label class="sr" for="sortSelect">Тартиб</label>
+          <select class="select" id="sortSelect">
+            <option value="new">Аввал навҳо</option>
+            <option value="popular">Машҳуртаринҳо</option>
+            <option value="cheap">Аввал арзонҳо</option>
+            <option value="pricey">Аввал гаронҳо</option>
+          </select>
+        </div>
+        <div class="grid" id="productsGrid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="howTitle">
+      <div class="wrap">
+        <div class="sec-head"><div><h2 id="howTitle">Чӣ тавр фармоиш диҳем?</h2><p>Се қадами осон.</p></div></div>
+        <div class="steps">
+          <article class="step"><h3>Интихоб кунед</h3><p>Маҳсулоти дилхоҳатонро аз каталог интихоб намоед.</p></article>
+          <article class="step"><h3>Фармоиш фиристед</h3><p>Маълумоти худро пур карда, фармоишро ба WhatsApp ё Telegram фиристед.</p></article>
+          <article class="step"><h3>Қабул кунед</h3><p>Мо бо шумо тамос мегирем ва тарзи расониданро мувофиқа мекунем.</p></article>
+        </div>
+        <p class="notice"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></svg><span>Нархҳо ва муҳлати расонидан пеш аз тасдиқи фармоиш бо муштарӣ мувофиқа карда мешаванд.</span></p>
+      </div>
+    </section>
+
+    <section class="section" id="contact" style="padding-top:0" aria-labelledby="contactTitle">
+      <div class="wrap">
+        <div class="contact">
+          <div><h2 id="contactTitle">Бо мо дар тамос бошед</h2><p>Барои саволҳо ва маълумоти бештар ба мо нависед.</p></div>
+          <div class="contact-links">
+            <a class="btn btn-wa" id="contactWhatsApp" href="#" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6L3 21Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-.8.8a3.5 3.5 0 0 1-1.8-1.8l.8-.8-1-2L9 9.5Z"/></svg>WhatsApp</a>
+            <a class="btn btn-tg" id="contactTelegram" href="#" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l5 2 2 6 3-4 5 4 3-15Z"/><path d="m8 13 9-6"/></svg>Telegram</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>© <span id="year"></span> OSONBUY. Ҳамаи ҳуқуқҳо ҳифз шудаанд.</footer>
-
-  <div class="modal" id="cartModal">
-    <div class="modal-box">
-      <button class="close" id="closeCart">×</button>
-      <h2>Сабади харид</h2>
-      <div id="cartItems"></div>
-      <div class="cart-total">Ҳамагӣ: <strong id="cartTotal">0 сомонӣ</strong></div>
-      <button class="primary-button full" id="checkoutButton">Идома додани фармоиш</button>
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <span>© <span id="year"></span> OSONBUY. Ҳамаи ҳуқуқҳо ҳифз шудаанд.</span>
+      <nav aria-label="Поён"><a href="#catalog">Маҳсулот</a><a href="#how">Фармоиш</a><a href="#contact">Тамос</a></nav>
     </div>
-  </div>
+  </footer>
+  <nav class="tabbar" aria-label="Меню барои телефон">
+    <a href="./" class="on"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4v-9Z"/></svg>Асосӣ</a>
+    <a href="./#catalog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Каталог</a>
+    <button type="button" data-open-cart><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>Сабад<b class="badge hidden" data-cart-badge>0</b></button>
+    <a href="./#contact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Тамос</a>
+  </nav>
 
-  <div class="modal" id="checkoutModal">
-    <div class="modal-box">
-      <button class="close" id="closeCheckout">×</button>
-      <h2>Маълумоти фармоиш</h2>
-      <form id="checkoutForm">
-        <label>Ному насаб<input name="name" required maxlength="80" placeholder="Номи шумо"></label>
-        <label>Рақами телефон<input name="phone" required maxlength="25" placeholder="+992..."></label>
-        <label>Суроғаи расонидан<input name="address" required maxlength="180" placeholder="Шаҳр, кӯча..."></label>
-        <button class="primary-button full" type="submit">Тайёр кардани фармоиш</button>
-      </form>
-      <div id="sendOrder" class="send-order hidden">
-        <p>Акнун фармоишро ба яке аз роҳҳои зерин фирист:</p>
-        <a id="sendWhatsApp" class="primary-button full" target="_blank" rel="noopener">Фиристодан ба WhatsApp</a>
-        <a id="sendTelegram" class="telegram-button full" target="_blank" rel="noopener">Фиристодан ба Telegram</a>
-      </div>
-    </div>
-  </div>
-
+  <script src="config.js"></script>
+  <script src="shop.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
